@@ -7,7 +7,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 public class MainController {
 
@@ -81,11 +80,30 @@ public class MainController {
     @FXML
     public void onClickIncFont(ActionEvent actionEvent) {
         System.out.println("Inc Font Button clicked");
+        String style = textArea.getStyle();
+//        System.out.println(style);
+        String[] tokens = style.split(":"); //splits into 2 parts
+        String fontSizeToken = tokens[1].replaceAll("[^0-9]", "").trim(); // trims leading space
+        int fontSize = Integer.parseInt(fontSizeToken);
+        fontSize += 2;
+        String newStyle = tokens[0].concat(": ".concat(String.valueOf(fontSize)));
+//        System.out.println(newStyle);
+        textArea.setStyle(newStyle);
+
     }
 
     @FXML
     public void onClickDecFont(ActionEvent actionEvent) {
         System.out.println("Dec Font Button clicked");
+        String style = textArea.getStyle();
+//        System.out.println(style);
+        String[] tokens = style.split(":"); //splits into 2 parts
+        String fontSizeToken = tokens[1].replaceAll("[^0-9]", "").trim(); // trims leading space
+        int fontSize = Integer.parseInt(fontSizeToken);
+        fontSize -= 2;
+        String newStyle = tokens[0].concat(": ".concat(String.valueOf(fontSize)));
+//        System.out.println(newStyle);
+        textArea.setStyle(newStyle);
     }
 
     //menu undo,redo

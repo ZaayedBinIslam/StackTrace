@@ -49,8 +49,13 @@
 
     <!-- Center TextArea -->
     <center>
-        <TextArea fx:id="textArea" wrapText="true">
-        </TextArea>
+        <TextArea fx:id="textArea" style="-fx-font-size: 15;" wrapText="true">
+         <BorderPane.margin>
+            <Insets bottom="2.0" left="2.0" right="2.0" top="2.0" />
+         </BorderPane.margin>
+         <padding>
+            <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
+         </padding></TextArea>
     </center>
 
     <!-- Bottom Bar -->
