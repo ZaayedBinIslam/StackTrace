@@ -8,6 +8,7 @@
 <?import javafx.scene.control.SeparatorMenuItem?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.input.KeyCodeCombination?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
@@ -34,13 +35,19 @@
                         <MenuItem fx:id="menuItemUndo" mnemonicParsing="false" onAction="#onClickMenuUndo" text="Undo" />
                         <MenuItem fx:id="menuItemRedo" mnemonicParsing="false" onAction="#onClickMenuRedo" text="Redo" />
                         <SeparatorMenuItem mnemonicParsing="false" />
-                        <MenuItem fx:id="menuItemIncFont" mnemonicParsing="false" onAction="#onClickIncFont" text="Increase Font Size" />
-                        <MenuItem fx:id="menuItemDecFont" mnemonicParsing="false" onAction="#onClickDecFont" text="Decrease Font Size" />
+                        <MenuItem fx:id="menuItemIncFont" mnemonicParsing="false" onAction="#onClickIncFont" text="Increase Font Size">
+                     <accelerator>
+                        <KeyCodeCombination alt="UP" code="EQUALS" control="DOWN" meta="UP" shift="UP" shortcut="UP" />
+                     </accelerator></MenuItem>
+                        <MenuItem fx:id="menuItemDecFont" mnemonicParsing="false" onAction="#onClickDecFont" text="Decrease Font Size">
+                     <accelerator>
+                        <KeyCodeCombination alt="UP" code="MINUS" control="DOWN" meta="UP" shift="UP" shortcut="UP" />
+                     </accelerator></MenuItem>
                     </items>
                 </Menu>
                 <Menu mnemonicParsing="false" text="About">
                     <items>
-                        <MenuItem fx:id="about" mnemonicParsing="false" onAction="#onClickAbout" text="About MyHelloApp" />
+                        <MenuItem fx:id="about" mnemonicParsing="false" onAction="#onClickAbout" text="About StackTrace" />
                     </items>
                 </Menu>
             </menus>
@@ -49,7 +56,7 @@
 
     <!-- Center TextArea -->
     <center>
-        <TextArea fx:id="textArea" style="-fx-font-size: 15;" wrapText="true">
+        <TextArea fx:id="textArea" onKeyTyped="#onKeyType" style="-fx-font-size: 15;" wrapText="true">
          <BorderPane.margin>
             <Insets bottom="2.0" left="2.0" right="2.0" top="2.0" />
          </BorderPane.margin>

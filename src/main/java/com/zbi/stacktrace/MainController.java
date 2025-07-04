@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyEvent;
 
 public class MainController {
 
@@ -58,7 +59,9 @@ public class MainController {
 
     //Menu Items
 
-    //file operations
+    //TODO
+    // Status :
+    // file operations
     @FXML
     public void onClickNew(ActionEvent actionEvent) {
         System.out.println("New Button clicked");
@@ -69,14 +72,18 @@ public class MainController {
         System.out.println("Open Button clicked");
     }
 
-    //quit
+    //TODO
+    // Status : Done
+    // quit
     @FXML
     public void onClickQuit(ActionEvent actionEvent) {
         System.out.println("You clicked quit");
         Platform.exit();
     }
 
-    //font + -
+    //TODO
+    // Status : Done
+    // font + -
     @FXML
     public void onClickIncFont(ActionEvent actionEvent) {
         System.out.println("Inc Font Button clicked");
@@ -106,7 +113,10 @@ public class MainController {
         textArea.setStyle(newStyle);
     }
 
-    //menu undo,redo
+
+    //TODO
+    // Status :
+    // menu undo,redo
     @FXML
     public void onClickMenuUndo(ActionEvent actionEvent) {
         System.out.println("menu Undo Button clicked");
@@ -117,13 +127,17 @@ public class MainController {
         System.out.println("menu Redo Button clicked");
     }
 
-    //about
+    //TODO
+    // Status :
+    // about
     @FXML
     public void onClickAbout(ActionEvent actionEvent) {
         System.out.println("About Button clicked");
     }
 
-    //Save options
+    //TODO
+    // Status :
+    // Save options
     @FXML
     public void onClickSave(ActionEvent actionEvent) {
         System.out.println("Save Button clicked");
@@ -133,15 +147,18 @@ public class MainController {
     public void onClickSaveCompress(ActionEvent actionEvent) {
         System.out.println("Save Compress Button clicked");
     }
-
-    //search
-
+    //TODO
+    // Status :
+    // search
     @FXML
     public void onClickSearch(ActionEvent actionEvent) {
         System.out.println("Search Button clicked");
     }
 
-    //Bottom Undo Redo
+
+    //TODO
+    // Status :
+    // Bottom Undo Redo btns
     @FXML
     public void onClickBtnUndo(ActionEvent actionEvent) {
         System.out.println("Undo Button clicked");
@@ -151,4 +168,10 @@ public class MainController {
     public void onClickBtnRedo(ActionEvent actionEvent) {
         System.out.println("Redo Button clicked");
     }
+
+    public void onKeyType(KeyEvent event) {
+        System.out.println(event.getCharacter());
+
+    }
+
 }
