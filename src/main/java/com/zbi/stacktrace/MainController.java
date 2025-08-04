@@ -3,15 +3,21 @@ package com.zbi.stacktrace;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.KeyEvent;
+import javafx.stage.Stage;
 
+import java.io.File;
 import java.util.Objects;
 
 public class MainController {
+
+    private Stage primaryStage;
+    private File currentFile = null;
+
+    public void setStage(Stage stage) {
+        this.primaryStage = stage;
+    }
 
     @FXML
     private TextField searchField;
@@ -136,13 +142,77 @@ public class MainController {
     // file operations
     @FXML
     public void onClickNew(ActionEvent actionEvent) {
-        System.out.println("New Button clicked");
+        if (!textControl.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Save File?");
+            alert.setHeaderText("Do you want to save the current file?");
+            alert.setContentText("Unsaved changes will be lost.");
+
+            ButtonType saveButton = new ButtonType("Yes");
+            ButtonType discardButton = new ButtonType("No");
+            ButtonType cancelButton = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
+
+            alert.getButtonTypes().setAll(saveButton, discardButton, cancelButton);
+
+            alert.showAndWait().ifPresent(type -> {
+                if (type == saveButton) {
+                    onClickSave(actionEvent);
+                    clearEditor();
+                } else if (type == discardButton) {
+                    clearEditor();
+                }
+                // else Cancel → do nothing
+            });
+        } else {
+            clearEditor();
+        }
+    }
+
+    private void clearEditor() {
+        textArea.clear();
+        textControl.clearAll();
+        currentFile = null;
+        primaryStage.setTitle("Untitled");
     }
 
     @FXML
     public void onClickOpen(ActionEvent actionEvent) {
         System.out.println("Open Button clicked");
+        File file = FileManager.showOpenDialog(primaryStage);
+        if (file != null) {
+            String content = FileManager.loadFromFile(file);
+            textArea.setText(content);
+            textControl.clearAll();
+            for (char c : content.toCharArray()) {
+                textControl.pushChar(c);
+            }
+            currentFile = file;
+            primaryStage.setTitle(file.getName());
+
+        }
     }
+
+
+    @FXML
+    public void onClickSave(ActionEvent actionEvent) {
+        System.out.println("Save Button clicked");
+        if (currentFile == null) {
+            File file = FileManager.showSaveDialog(primaryStage);
+            if (file != null) {
+                FileManager.saveToFile(file, textControl.getText());  // use stack
+                currentFile = file;
+                primaryStage.setTitle(file.getName());
+            }
+        } else {
+            FileManager.saveToFile(currentFile, textControl.getText());  // use stack
+        }
+    }
+
+    @FXML
+    public void onClickSaveCompress(ActionEvent actionEvent) {
+        System.out.println("Save Compress Button clicked");
+    }
+
 
     //TODO
     // Status : Done
@@ -186,8 +256,6 @@ public class MainController {
     }
 
 
-
-
     //TODO
     // Status :
     // about
@@ -196,18 +264,6 @@ public class MainController {
         System.out.println("About Button clicked");
     }
 
-    //TODO
-    // Status :
-    // Save options
-    @FXML
-    public void onClickSave(ActionEvent actionEvent) {
-        System.out.println("Save Button clicked");
-    }
-
-    @FXML
-    public void onClickSaveCompress(ActionEvent actionEvent) {
-        System.out.println("Save Compress Button clicked");
-    }
 
     //TODO
     // Status :

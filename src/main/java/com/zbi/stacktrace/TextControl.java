@@ -36,6 +36,8 @@ public class TextControl {
         redoStack.clear();
     }
 
+
+    //this is used when saving a file
     public String getText() {
         // Convert stack to string
         StringBuilder sb = new StringBuilder();
