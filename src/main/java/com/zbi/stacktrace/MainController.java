@@ -5,6 +5,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 
 import java.io.File;
@@ -71,6 +72,7 @@ public class MainController {
     // this function handles key press event, pushes typed chars into our main stack
     @FXML
     public void initialize() {
+        //key type event
         textArea.addEventFilter(KeyEvent.KEY_TYPED, event -> {
             if (!isProgrammaticChange) {
                 String character = event.getCharacter();
@@ -79,6 +81,23 @@ public class MainController {
                 }
             }
         });
+
+        //forces caret in end position cause its stack based text editor
+        textArea.caretPositionProperty().addListener((obs, oldPos, newPos) -> {
+            if (!isProgrammaticChange) {
+                // Force caret to end
+                textArea.positionCaret(textArea.getLength());
+            }
+        });
+
+        //also disable mouse based cursor moving
+        textArea.addEventFilter(MouseEvent.MOUSE_CLICKED, event -> {
+            if (!isProgrammaticChange) {
+                textArea.positionCaret(textArea.getLength());
+                event.consume();  // block the click from changing caret
+            }
+        });
+
     }
 
     //TODO
