@@ -9,6 +9,8 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
 
+import java.util.Objects;
+
 public class MainController {
 
     @FXML
@@ -57,7 +59,77 @@ public class MainController {
     private MenuItem menuItemQuit;
 
 
-    //Menu Items
+    private TextControl textControl = new TextControl();
+    private boolean isProgrammaticChange = false;  // Prevent infinite loops. and it detects changes made by buttons etc
+
+    // this function handles key press event, pushes typed chars into our main stack
+    @FXML
+    public void initialize() {
+        textArea.addEventFilter(KeyEvent.KEY_TYPED, event -> {
+            if (!isProgrammaticChange) {
+                String character = event.getCharacter();
+                if (character.length() > 0 && character.charAt(0) != 8) { // Not backspace,cause 8th ascii char is backspace,so we dont push this in stack
+                    textControl.pushChar(character.charAt(0));
+                }
+            }
+        });
+    }
+
+    //TODO
+    // Status :
+    // menu undo,redo
+    @FXML
+    public void onClickMenuUndo(ActionEvent actionEvent) {
+        System.out.println("menu Undo Button clicked");
+        Character undoneChar = textControl.undo();
+        if (undoneChar != null) {
+            isProgrammaticChange = true;
+            String currentText = textArea.getText();
+            if (currentText.length() > 0) {
+                textArea.setText(currentText.substring(0, currentText.length() - 1));
+                textArea.positionCaret(currentText.length() - 1);
+            }
+            isProgrammaticChange = false;
+        }
+    }
+
+    @FXML
+    public void onClickMenuRedo(ActionEvent actionEvent) {
+        System.out.println("menu Redo Button clicked");
+        Character redoneChar = textControl.redo();
+        if (redoneChar != null) {
+            isProgrammaticChange = true;
+            textArea.appendText(String.valueOf(redoneChar));
+            isProgrammaticChange = false;
+        }
+    }
+
+    @FXML
+    public void onClickBtnUndo(ActionEvent actionEvent) {
+        System.out.println("Undo Button clicked");
+        Character undoneChar = textControl.undo();
+        if (undoneChar != null) {
+            isProgrammaticChange = true;
+            String currentText = textArea.getText();
+            if (currentText.length() > 0) {
+                textArea.setText(currentText.substring(0, currentText.length() - 1));
+                textArea.positionCaret(currentText.length() - 1);
+            }
+            isProgrammaticChange = false;
+        }
+    }
+
+    @FXML
+    public void onClickBtnRedo(ActionEvent actionEvent) {
+        System.out.println("Redo Button clicked");
+        Character redoneChar = textControl.redo();
+        if (redoneChar != null) {
+            isProgrammaticChange = true;
+            textArea.appendText(String.valueOf(redoneChar));
+            isProgrammaticChange = false;
+        }
+    }
+
 
     //TODO
     // Status :
@@ -114,18 +186,7 @@ public class MainController {
     }
 
 
-    //TODO
-    // Status :
-    // menu undo,redo
-    @FXML
-    public void onClickMenuUndo(ActionEvent actionEvent) {
-        System.out.println("menu Undo Button clicked");
-    }
 
-    @FXML
-    public void onClickMenuRedo(ActionEvent actionEvent) {
-        System.out.println("menu Redo Button clicked");
-    }
 
     //TODO
     // Status :
@@ -147,6 +208,7 @@ public class MainController {
     public void onClickSaveCompress(ActionEvent actionEvent) {
         System.out.println("Save Compress Button clicked");
     }
+
     //TODO
     // Status :
     // search
@@ -156,22 +218,21 @@ public class MainController {
     }
 
 
-    //TODO
-    // Status :
-    // Bottom Undo Redo btns
+    //test code for javafx capability
     @FXML
-    public void onClickBtnUndo(ActionEvent actionEvent) {
-        System.out.println("Undo Button clicked");
-    }
-
-    @FXML
-    public void onClickBtnRedo(ActionEvent actionEvent) {
-        System.out.println("Redo Button clicked");
-    }
-
     public void onKeyType(KeyEvent event) {
-        System.out.println(event.getCharacter());
+        String c = event.getCharacter();
+        System.out.println(c);
+        if (Objects.equals(c, " ")) System.out.println("punc detected");
+//        System.out.println(textArea.caretPositionProperty().toString());
+        System.out.println(textArea.getCaretPosition());
+//        textArea.positionCaret(1); // set caret position to stack.size so that cant be edited mid senctence
 
+
+    }
+
+    public void tesst() {
+        System.out.println(textArea.getCursor().toString());
     }
 
 }
