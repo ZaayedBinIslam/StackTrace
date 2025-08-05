@@ -37,7 +37,7 @@ public class TextControl {
     }
 
 
-    //this is used when saving a file
+    //this is used when saving a file, stack is converted to string here
     public String getText() {
         // Convert stack to string
         StringBuilder sb = new StringBuilder();

@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.File;
@@ -296,6 +297,28 @@ public class MainController {
     @FXML
     public void onClickAbout(ActionEvent actionEvent) {
         System.out.println("About Button clicked");
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("About StackTrace");
+        alert.setHeaderText("StackTrace - Smart Text Editor");
+        String aboutText = """
+                StackTrace - A simple, featureful text editor
+                Version: 1.0.0
+                Created by:
+                 Md Zaayed Bin Islam C241289
+                 Mohammad Shihab Uddin C233247
+                 Shahjidul Alam Wasi C241032
+                 Mashud Bin Alam Ruhan C241037
+                 Ismail hossain Jilani C241006
+               
+                Specical Thanks to:
+                 Prof. Mohammed Shamsul Alam
+                 Honorable Dean
+                 Faculty of Science & Engineering
+                 IIUC
+                """;
+        alert.setContentText(aboutText);
+        alert.initModality(Modality.APPLICATION_MODAL);
+        alert.showAndWait();
     }
 
 
