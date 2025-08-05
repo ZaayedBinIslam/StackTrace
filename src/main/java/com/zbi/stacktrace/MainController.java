@@ -20,6 +20,9 @@ public class MainController {
         this.primaryStage = stage;
     }
 
+    private int lastSearchIndex = -1;
+    private String lastSearchWord = "";
+
     @FXML
     private TextField searchField;
 
@@ -101,7 +104,7 @@ public class MainController {
     }
 
     //TODO
-    // Status :
+    // Status : done
     // menu undo,redo
     @FXML
     public void onClickMenuUndo(ActionEvent actionEvent) {
@@ -157,7 +160,7 @@ public class MainController {
 
 
     //TODO
-    // Status :
+    // Status : done
     // file operations
     @FXML
     public void onClickNew(ActionEvent actionEvent) {
@@ -177,13 +180,22 @@ public class MainController {
                 if (type == saveButton) {
                     onClickSave(actionEvent);
                     clearEditor();
+                    // this Resets search state
+                    lastSearchIndex = -1;
+                    lastSearchWord = "";
                 } else if (type == discardButton) {
                     clearEditor();
+                    // this Resets search state
+                    lastSearchIndex = -1;
+                    lastSearchWord = "";
                 }
                 // else Cancel → do nothing
             });
         } else {
             clearEditor();
+            // this Resets search state
+            lastSearchIndex = -1;
+            lastSearchWord = "";
         }
     }
 
@@ -208,6 +220,9 @@ public class MainController {
             currentFile = file;
             primaryStage.setTitle(file.getName());
 
+            // this Resets search state
+            lastSearchIndex = -1;
+            lastSearchWord = "";
         }
     }
 
@@ -285,11 +300,38 @@ public class MainController {
 
 
     //TODO
-    // Status :
+    // Status :done
     // search
     @FXML
     public void onClickSearch(ActionEvent actionEvent) {
         System.out.println("Search Button clicked");
+        String query = searchField.getText().trim();
+        if (query.isEmpty()) return;
+
+        String areaText = textArea.getText();  // Use content directly from textArea
+
+        // If new word is searched, reset index
+        if (!query.equalsIgnoreCase(lastSearchWord)) {
+            lastSearchIndex = areaText.indexOf(query);
+            lastSearchWord = query;
+        } else {
+            lastSearchIndex = areaText.indexOf(query, lastSearchIndex + query.length());
+        }
+
+        if (lastSearchIndex >= 0) {
+            isProgrammaticChange = true;
+            textArea.selectRange(lastSearchIndex, lastSearchIndex + query.length());
+//            textArea.positionCaret(lastSearchIndex + query.length());
+            textArea.requestFocus(); //highlights word
+            isProgrammaticChange = false;
+        } else {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Search");
+            alert.setHeaderText(null);
+            alert.setContentText("No more matches found.");
+            alert.showAndWait();
+            lastSearchIndex = -1;
+        }
     }
 
 

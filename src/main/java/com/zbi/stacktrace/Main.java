@@ -19,7 +19,7 @@ public class Main extends Application {
         Scene scene = new Scene(root, 960, 540);
         stage.setMinWidth(960);
         stage.setMinHeight(540);
-        stage.setTitle("Untitled"); // set it from file name variable
+        stage.setTitle("Untitled"); // set it from file name variable later
         stage.setScene(scene);
         stage.show();
     }
