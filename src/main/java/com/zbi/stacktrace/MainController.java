@@ -83,6 +83,9 @@ public class MainController {
                 if (character.length() > 0 && character.charAt(0) != 8) { // Not backspace,cause 8th ascii char is backspace,so we dont push this in stack
                     textControl.pushChar(character.charAt(0));
                 }
+                else if(character.charAt(0) == 8){
+                    textControl.popChar();
+                }
             }
         });
 

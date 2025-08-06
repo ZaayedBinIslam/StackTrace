@@ -13,6 +13,10 @@ public class TextControl {
         redoStack.clear(); // Redo becomes invalid when new char is typed
     }
 
+    public void popChar() {
+        textStack.pop();
+    }
+
     public Character undo() {
         if (!textStack.isEmpty()) {
             Character c = textStack.pop();
